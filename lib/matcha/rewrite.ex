@@ -144,7 +144,7 @@ defmodule Matcha.Rewrite do
 
     {_, clause} =
       Macro.prewalk(expansion, nil, fn
-        {:fn, [], [clause]}, nil -> {nil, clause}
+        {:fn, _meta, [clause]}, nil -> {nil, clause}
         other, clause -> {other, clause}
       end)
 
@@ -224,7 +224,7 @@ defmodule Matcha.Rewrite do
 
     {_, clauses} =
       Macro.prewalk(expansion, nil, fn
-        {:fn, [], clauses}, nil -> {nil, clauses}
+        {:fn, _meta, clauses}, nil -> {nil, clauses}
         other, clauses -> {other, clauses}
       end)
 
