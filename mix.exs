@@ -23,7 +23,7 @@ defmodule Matcha.MixProject do
       # Application
       app: :matcha,
       elixir: "~> 1.14",
-      elixirc_options: [debug_info: Mix.env() in @dev_envs],
+      elixirc_options: [debug_info: true],
       start_permanent: Mix.env() == :prod,
       version: Version.to_string(@version),
       # Informational
